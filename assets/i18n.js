@@ -56,7 +56,7 @@ window.I18N_UK = {
   isNew: 'нове',
   foot: '© 2006–2026 Олександр Мельник',
   term: {
-    help: 'команди: whoami, skills, apps, oss, hardware, writing, contact, github, medium, x, clear',
+    help: 'команди: whoami, skills, apps, oss, hardware, writing, contact, github, medium, linkedin, upwork, x, clear',
     whoami: 'Олександр Мельник, інженер-програміст з 2006 року: мобайл, веб, десктоп, пристрої.',
     notFound: (c) => `команду не знайдено: ${c}. Спробуйте help.`,
     opening: 'відкриваю',

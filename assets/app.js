@@ -10,7 +10,7 @@
     title: document.title, description: meta.content, isNew: 'new',
     noteLive: 'Live from pub.dev and GitHub, updated ',
     term: {
-      help: 'commands: whoami, skills, apps, oss, hardware, writing, contact, github, medium, x, clear',
+      help: 'commands: whoami, skills, apps, oss, hardware, writing, contact, github, medium, linkedin, upwork, x, clear',
       whoami: 'Alex Melnyk, software engineer since 2006: mobile, web, desktop, hardware.',
       notFound: (c) => `command not found: ${c}. Try help.`,
       opening: 'opening', sudo: 'nice try.', exit: 'exit 0 (the tab stays open)',
@@ -178,6 +178,8 @@
     contact: () => go('contact'),
     github: () => open('https://github.com/alex-melnyk'),
     medium: () => open('https://medium.alexmelnyk.io/'),
+    linkedin: () => open('https://www.linkedin.com/in/alex-melnyk/'),
+    upwork: () => open('https://www.upwork.com/freelancers/~014f8e1c82e6fb4916'),
     x: () => open('https://twitter.com/askMelnyk'),
     twitter: () => open('https://twitter.com/askMelnyk'),
     date: () => new Date().toString(),
