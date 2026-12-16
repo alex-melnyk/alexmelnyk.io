@@ -45,7 +45,7 @@ nav { order: 1; }
 .brand { font-weight: 700; }
 nav { display: flex; gap: 20px; font-size: 14px; }
 nav a { color: var(--muted); transition: color 0.2s; }
-nav a:hover, nav a.active { color: var(--acc); }
+nav a:hover { color: var(--acc); }
 .menu-btn { display: none; font: inherit; font-size: 14px; color: var(--acc); background: none; border: 1px solid var(--line-hi); padding: 8px 14px; min-height: 44px; cursor: pointer; }
 
 /* Hero */
