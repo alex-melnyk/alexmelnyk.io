@@ -50,16 +50,12 @@
     const b = $(`[data-stat="${key}"]`); if (!b) return;
     b.dataset.count = String(value); b.dataset.suffix = text.replace(/^[\d.]+/, ''); b.textContent = text;
   };
-  const EXTRA = ['advanced_screenshot'];
+  // pub.dev's search API sends no CORS header, so the package list is the table's rows (plus EXTRA).
+  const EXTRA = [];
   const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
   async function fetchStats() {
-    const names = new Set(EXTRA);
-    for (let page = 1; page < 5; page++) {
-      const res = await getJson(`https://pub.dev/api/search?q=publisher:alexmelnyk.io&page=${page}`);
-      res.packages.forEach((p) => names.add(p.package));
-      if (!res.next) break;
-    }
     const known = new Map($$('#pkgs a.pkg').map((a) => [a.href.split('/').pop(), a.children[1].textContent]));
+    const names = new Set([...known.keys(), ...EXTRA]);
     const pkgs = await Promise.all([...names].map(async (name) => {
       const s = await getJson(`https://pub.dev/api/packages/${name}/score`);
       let desc = known.get(name);
