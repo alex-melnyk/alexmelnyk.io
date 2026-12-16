@@ -36,13 +36,79 @@
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         counters.unobserve(e.target);
-        const b = e.target, end = +b.dataset.count, suf = b.dataset.suffix || '', t0 = performance.now();
-        const tick = (t) => { const p = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+        const b = e.target, t0 = performance.now();
+        const tick = (t) => { const end = +b.dataset.count, suf = b.dataset.suffix || ''; const p = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
         requestAnimationFrame(tick);
       }
     }, { threshold: 0.6 });
     $$('[data-count]').forEach((b) => counters.observe(b));
   }
+
+  // Live stats from pub.dev and GitHub (cached 6 h; the page's own numbers are the fallback)
+  const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
+  const setStat = (key, value, text) => {
+    const b = $(`[data-stat="${key}"]`); if (!b) return;
+    b.dataset.count = String(value); b.dataset.suffix = text.replace(/^[\d.]+/, ''); b.textContent = text;
+  };
+  const EXTRA = ['advanced_screenshot'];
+  const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
+  async function fetchStats() {
+    const names = new Set(EXTRA);
+    for (let page = 1; page < 5; page++) {
+      const res = await getJson(`https://pub.dev/api/search?q=publisher:alexmelnyk.io&page=${page}`);
+      res.packages.forEach((p) => names.add(p.package));
+      if (!res.next) break;
+    }
+    const known = new Map($$('#pkgs a.pkg').map((a) => [a.href.split('/').pop(), a.children[1].textContent]));
+    const pkgs = await Promise.all([...names].map(async (name) => {
+      const s = await getJson(`https://pub.dev/api/packages/${name}/score`);
+      let desc = known.get(name);
+      if (!desc) desc = (await getJson(`https://pub.dev/api/packages/${name}`)).latest.pubspec.description || '';
+      return { name, desc, downloads: s.downloadCount30Days || 0, likes: s.likeCount || 0 };
+    }));
+    const repos = [];
+    for (let page = 1; page < 6; page++) {
+      const r = await getJson(`https://api.github.com/users/alex-melnyk/repos?per_page=100&type=owner&page=${page}`);
+      repos.push(...r); if (r.length < 100) break;
+    }
+    const own = repos.filter((r) => !r.fork);
+    return {
+      at: Date.now(), pkgs,
+      stars: own.reduce((a, r) => a + r.stargazers_count, 0),
+      repoStars: Object.fromEntries(own.map((r) => [r.name, r.stargazers_count])),
+    };
+  }
+  function renderStats(d) {
+    const pkgs = d.pkgs.slice().sort((a, b) => b.downloads - a.downloads);
+    const downloads = pkgs.reduce((a, p) => a + p.downloads, 0);
+    setStat('packages', pkgs.length, String(pkgs.length));
+    setStat('downloads', Math.round(downloads / 1000), fmt(downloads));
+    setStat('likes', pkgs.reduce((a, p) => a + p.likes, 0), String(pkgs.reduce((a, p) => a + p.likes, 0)));
+    setStat('stars', d.stars, String(d.stars));
+    const table = $('#pkgs');
+    $$('a.pkg', table).forEach((a) => a.remove());
+    for (const p of pkgs) {
+      const a = document.createElement('a');
+      a.className = 'pkg'; a.setAttribute('role', 'row'); a.href = `https://pub.dev/packages/${encodeURIComponent(p.name)}`;
+      for (const t of [p.name, p.desc, fmt(p.downloads), p.likes ? '♥ ' + p.likes : 'new']) {
+        const s = document.createElement('span'); s.setAttribute('role', 'cell'); s.textContent = t; a.appendChild(s);
+      }
+      table.appendChild(a);
+    }
+    $$('[data-repo]').forEach((b) => { const n = d.repoStars[b.dataset.repo]; if (n != null) b.textContent = '★ ' + n; });
+    $('#stats-note').textContent = 'Live from pub.dev and GitHub, updated ' + new Date(d.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '.';
+  }
+  (async () => {
+    const KEY = 'stats-v1', TTL = 6 * 3600 * 1000;
+    try {
+      const cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (cached && Date.now() - cached.at < TTL) { renderStats(cached); return; }
+      if (cached) renderStats(cached);
+      const fresh = await fetchStats();
+      localStorage.setItem(KEY, JSON.stringify(fresh));
+      renderStats(fresh);
+    } catch (e) { /* keep the numbers already on the page */ }
+  })();
 
   // Terminal
   const out = $('#term-out');

@@ -80,10 +80,10 @@
     <section class="wrap" aria-label="In numbers">
       <div class="stats">
         <div class="stat"><b data-count="20">20</b><span>years building software</span></div>
-        <div class="stat"><b data-count="11">11</b><span>Flutter packages on pub.dev</span></div>
-        <div class="stat"><b data-count="44" data-suffix="k">44k</b><span>package downloads a month</span></div>
-        <div class="stat"><b data-count="960" data-suffix="+">960+</b><span>pub.dev likes</span></div>
-        <div class="stat"><b data-count="750" data-suffix="+">750+</b><span>GitHub stars</span></div>
+        <div class="stat"><b data-count="11" data-stat="packages">11</b><span>Flutter packages on pub.dev</span></div>
+        <div class="stat"><b data-count="44" data-suffix="k" data-stat="downloads">44k</b><span>package downloads a month</span></div>
+        <div class="stat"><b data-count="964" data-stat="likes">964</b><span>pub.dev likes</span></div>
+        <div class="stat"><b data-count="888" data-stat="stars">888</b><span>GitHub stars</span></div>
       </div>
     </section>
 
@@ -133,7 +133,7 @@
         <p>Secure storage on iOS, macOS, Android, Windows, Linux and the web, behind one small API, with a one-call import from flutter_secure_storage.</p>
       </a>
 
-      <div class="pkgs reveal" role="table" aria-label="Flutter packages">
+      <div class="pkgs reveal" id="pkgs" role="table" aria-label="Flutter packages">
         <div class="pkg head" role="row"><span role="columnheader">package</span><span role="columnheader">what it does</span><span role="columnheader">downloads / mo</span><span role="columnheader">likes</span></div>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_switch"><span role="cell">flutter_advanced_switch</span><span role="cell">A switch control with a rich customisation API.</span><span role="cell">20.7k</span><span role="cell">♥ 166</span></a>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_drawer"><span role="cell">flutter_advanced_drawer</span><span role="cell">A drawer you can customise fully: size, colours, corner radius.</span><span role="cell">9.2k</span><span role="cell">♥ 440</span></a>
@@ -147,13 +147,13 @@
         <a class="pkg" role="row" href="https://pub.dev/packages/advanced_screenshot"><span role="cell">advanced_screenshot</span><span role="cell">Screenshots of a running Flutter app from any terminal or CI script.</span><span role="cell">63</span><span role="cell">new</span></a>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_progress"><span role="cell">flutter_advanced_progress</span><span role="cell">A progress widget you can customise fully.</span><span role="cell">48</span><span role="cell">♥ 38</span></a>
       </div>
-      <p class="note">Download and like counts from pub.dev, December 2026.</p>
+      <p class="note" id="stats-note">Download and like counts from pub.dev, December 2026.</p>
 
       <h3 class="group">React Native</h3>
       <div class="grid">
-        <a class="card reveal" href="https://github.com/alex-melnyk/react-native-multibar"><div class="card-top"><h4>react-native-multibar</h4><span class="badge">★ 315</span></div><p>A custom tab bar with an advanced button for extra actions.</p></a>
-        <a class="card reveal" href="https://github.com/alex-melnyk/clipped-tabbar"><div class="card-top"><h4>clipped-tabbar</h4><span class="badge">★ 90</span></div><p>A custom tab bar for React Native, with an Expo demo.</p></a>
-        <a class="card reveal" href="https://github.com/alex-melnyk/translucent-tabbar"><div class="card-top"><h4>translucent-tabbar</h4><span class="badge">★ 18</span></div><p>A custom tab bar for React Native.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/react-native-multibar"><div class="card-top"><h4>react-native-multibar</h4><span class="badge" data-repo="react-native-multibar">★ 315</span></div><p>A custom tab bar with an advanced button for extra actions.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/clipped-tabbar"><div class="card-top"><h4>clipped-tabbar</h4><span class="badge" data-repo="clipped-tabbar">★ 90</span></div><p>A custom tab bar for React Native, with an Expo demo.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/translucent-tabbar"><div class="card-top"><h4>translucent-tabbar</h4><span class="badge" data-repo="translucent-tabbar">★ 18</span></div><p>A custom tab bar for React Native.</p></a>
       </div>
     </section>
 
