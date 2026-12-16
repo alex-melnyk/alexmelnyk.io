@@ -1,4 +1,10 @@
 # alexmelnyk.io
 
 Personal homepage, served by GitHub Pages at https://alexmelnyk.io.
-Barlow Condensed font: SIL Open Font License (`assets/OFL.txt`).
+
+- The profile photo loads from GitHub (`https://github.com/alex-melnyk.png`), so a new
+  GitHub avatar shows here too; `assets/avatar.jpg` is the fallback if GitHub is unreachable.
+- `assets/og.png` is the 1200×630 link preview.
+- Fonts are self-hosted: JetBrains Mono and Space Grotesk, both under the SIL Open Font
+  License (`assets/fonts/OFL-*.txt`).
+- Package download and like counts are static; refresh them from pub.dev when updating.
