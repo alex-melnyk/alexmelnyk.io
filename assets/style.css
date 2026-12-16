@@ -35,7 +35,13 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; margin: 0; lette
 
 /* Header */
 header.top { position: sticky; top: 0; z-index: 10; background: rgba(10, 13, 11, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.brand { margin-right: auto; }
+nav { order: 1; }
+.lang-btn { order: 2; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line-hi); padding: 8px 12px; min-height: 44px; cursor: pointer; }
+.lang-btn:hover { color: var(--text); }
+.lang-btn .on { color: var(--acc); }
+.menu-btn { order: 3; }
 .brand { font-weight: 700; }
 nav { display: flex; gap: 20px; font-size: 14px; }
 nav a { color: var(--muted); transition: color 0.2s; }

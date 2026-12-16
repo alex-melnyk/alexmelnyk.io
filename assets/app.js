@@ -3,6 +3,41 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // Language: English (the page's own text) or Ukrainian, from the system language unless chosen
+  const UK = window.I18N_UK;
+  const meta = $('meta[name="description"]');
+  const EN = {
+    title: document.title, description: meta.content, isNew: 'new',
+    noteLive: 'Live from pub.dev and GitHub, updated ',
+    term: {
+      help: 'commands: whoami, skills, apps, oss, hardware, writing, contact, github, medium, x, clear',
+      whoami: 'Alex Melnyk, software engineer since 2006: mobile, web, desktop, hardware.',
+      notFound: (c) => `command not found: ${c}. Try help.`,
+      opening: 'opening', sudo: 'nice try.', exit: 'exit 0 (the tab stays open)',
+    },
+    pkg: Object.fromEntries($$('#pkgs a.pkg').map((a) => [a.href.split('/').pop(), a.children[1].textContent])),
+  };
+  $$('[data-i18n]').forEach((el) => { EN[el.dataset.i18n] = el.textContent; });
+  $$('[data-i18n-html]').forEach((el) => { EN[el.dataset.i18nHtml] = el.innerHTML; });
+  const systemLang = (navigator.languages || [navigator.language]).some((l) => /^uk\b/i.test(l || '')) ? 'uk' : 'en';
+  let lang = localStorage.getItem('lang') || systemLang;
+  const D = () => (lang === 'uk' ? UK : EN);
+  let lastStats = null;
+  function applyLang() {
+    const d = D();
+    document.documentElement.lang = lang;
+    document.title = d.title; meta.content = d.description;
+    $$('[data-i18n]').forEach((el) => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    $$('[data-i18n-html]').forEach((el) => { const v = d[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+    $$('[data-lang]').forEach((s) => s.classList.toggle('on', s.dataset.lang === lang));
+    if (lastStats) renderStats(lastStats);
+  }
+  $('.lang-btn').addEventListener('click', () => {
+    lang = lang === 'uk' ? 'en' : 'uk';
+    localStorage.setItem('lang', lang);
+    applyLang();
+  });
+
   // Mobile menu
   const btn = $('.menu-btn');
   const nav = $('#nav');
@@ -58,6 +93,8 @@
     $$('[data-count]').forEach((b) => counters.observe(b));
   }
 
+  applyLang();
+
   // Live stats from pub.dev and GitHub (cached 6 h; the page's own numbers are the fallback)
   const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
   const setStat = (key, value, text) => {
@@ -68,7 +105,7 @@
   const EXTRA = [];
   const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
   async function fetchStats() {
-    const known = new Map($$('#pkgs a.pkg').map((a) => [a.href.split('/').pop(), a.children[1].textContent]));
+    const known = new Map(Object.entries(EN.pkg));
     const names = new Set([...known.keys(), ...EXTRA]);
     const pkgs = await Promise.all([...names].map(async (name) => {
       const s = await getJson(`https://pub.dev/api/packages/${name}/score`);
@@ -89,6 +126,8 @@
     };
   }
   function renderStats(d) {
+    lastStats = d;
+    const L = D();
     const pkgs = d.pkgs.slice().sort((a, b) => b.downloads - a.downloads);
     const downloads = pkgs.reduce((a, p) => a + p.downloads, 0);
     setStat('packages', pkgs.length, String(pkgs.length));
@@ -100,13 +139,13 @@
     for (const p of pkgs) {
       const a = document.createElement('a');
       a.className = 'pkg'; a.setAttribute('role', 'row'); a.href = `https://pub.dev/packages/${encodeURIComponent(p.name)}`;
-      for (const t of [p.name, p.desc, fmt(p.downloads), p.likes ? '♥ ' + p.likes : 'new']) {
+      for (const t of [p.name, (lang === 'uk' && UK.pkg[p.name]) || p.desc, fmt(p.downloads), p.likes ? '♥ ' + p.likes : L.isNew]) {
         const s = document.createElement('span'); s.setAttribute('role', 'cell'); s.textContent = t; a.appendChild(s);
       }
       table.appendChild(a);
     }
     $$('[data-repo]').forEach((b) => { const n = d.repoStars[b.dataset.repo]; if (n != null) b.textContent = '★ ' + n; });
-    $('#stats-note').textContent = 'Live from pub.dev and GitHub, updated ' + new Date(d.at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '.';
+    $('#stats-note').textContent = L.noteLive + new Date(d.at).toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '.';
   }
   (async () => {
     const KEY = 'stats-v1', TTL = 6 * 3600 * 1000;
@@ -126,10 +165,10 @@
   const input = $('#term-input');
   const history = []; let hi = 0;
   const go = (id) => { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return `cd ./${id}`; };
-  const open = (url) => { window.open(url, '_blank', 'noopener'); return `opening ${url}`; };
+  const open = (url) => { window.open(url, '_blank', 'noopener'); return `${D().term.opening} ${url}`; };
   const commands = {
-    help: () => 'commands: whoami, skills, apps, oss, hardware, writing, contact, github, medium, x, clear',
-    whoami: () => 'Alex Melnyk, software engineer since 2006: mobile, web, desktop, hardware.',
+    help: () => D().term.help,
+    whoami: () => D().term.whoami,
     skills: () => go('skills'),
     apps: () => go('apps'),
     oss: () => go('open-source'),
@@ -144,8 +183,8 @@
     date: () => new Date().toString(),
     ls: () => 'skills  apps  open-source  hardware  writing  contact',
     pwd: () => '/home/alex',
-    sudo: () => 'nice try.',
-    exit: () => 'exit 0 (the tab stays open)',
+    sudo: () => D().term.sudo,
+    exit: () => D().term.exit,
   };
   const print = (text, cls) => {
     const p = document.createElement('p');
@@ -164,7 +203,7 @@
     if (cmd === 'cd' || cmd === 'cat' || cmd === 'ls' && raw.includes(' ')) cmd = raw.toLowerCase().split(/\s+/)[1].replace(/^\.\//, '').replace(/\.json$/, '');
     if (cmd === 'clear') { out.textContent = ''; return; }
     const fn = commands[cmd];
-    if (fn) print(fn()); else print(`command not found: ${cmd}. Try help.`, 'err');
+    if (fn) print(fn()); else print(D().term.notFound(cmd), 'err');
   });
   input.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowUp' && hi > 0) { input.value = history[--hi]; ev.preventDefault(); }

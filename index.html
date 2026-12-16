@@ -20,13 +20,15 @@
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="#top"><span class="acc">~/</span>alexmelnyk.io<span class="acc cursor">_</span></a>
+      <button class="lang-btn" type="button" aria-label="Language / Мова"><span data-lang="en">en</span> | <span data-lang="uk">uk</span></button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">$ menu</button>
       <nav id="nav">
         <a href="#skills">./skills</a>
@@ -43,8 +45,8 @@
     <section class="hero wrap" id="top">
       <div class="hero-text">
         <p class="prompt"><span class="muted">$</span> <span class="type" data-text="whoami">whoami</span></p>
-        <h1>Alex Melnyk.<br><span class="acc">20 years</span> of<br>shipping software.</h1>
-        <p class="lead">Software engineer since 2006, building products end to end: mobile apps in Flutter, Swift, Kotlin and React Native; web front ends and back ends in React, TypeScript and Node.js; desktop apps for Windows, macOS and Linux; C++ firmware for ESP32 devices; and open-source Flutter packages used in thousands of apps.</p>
+        <h1 data-i18n-html="h1">Alex Melnyk.<br><span class="acc">20 years</span> of<br>shipping software.</h1>
+        <p class="lead" data-i18n="lead">Software engineer since 2006, building products end to end: mobile apps in Flutter, Swift, Kotlin and React Native; web front ends and back ends in React, TypeScript and Node.js; desktop apps for Windows, macOS and Linux; C++ firmware for ESP32 devices; and open-source Flutter packages used in thousands of apps.</p>
         <div class="cta">
           <a class="btn primary" href="#open-source">$ cd ./work</a>
           <a class="btn" href="https://github.com/alex-melnyk">github ↗</a>
@@ -56,19 +58,19 @@
         <div class="term-id">
           <img class="avatar" src="https://github.com/alex-melnyk.png?size=256" width="96" height="96" alt="Alex Melnyk" onerror="this.onerror=null;this.src='assets/avatar.jpg'">
           <dl>
-            <div><dt>since</dt><dd>2006</dd></div>
-            <div><dt>does</dt><dd>mobile · web · desktop · iot</dd></div>
-            <div><dt>status</dt><dd class="acc">● shipping</dd></div>
+            <div><dt data-i18n="since">since</dt><dd>2006</dd></div>
+            <div><dt data-i18n="does">does</dt><dd data-i18n="doesV">mobile · web · desktop · iot</dd></div>
+            <div><dt data-i18n="status">status</dt><dd class="acc" data-i18n="statusV">● shipping</dd></div>
           </dl>
         </div>
         <div class="term-out" id="term-out" aria-live="polite">
           <p class="muted">$ git log --oneline --since=2006</p>
-          <p class="log"><b>now </b> crossvault 2.2.0: biometric unlock</p>
-          <p class="log"><b>now </b> flutter_wns_push for Windows desktop</p>
+          <p class="log"><b>now </b> <span data-i18n="log1">crossvault 2.2.0: biometric unlock</span></p>
+          <p class="log"><b>now </b> <span data-i18n="log2">flutter_wns_push for Windows desktop</span></p>
           <p class="log"><b>now </b> Ambicar: iPhone, Watch, CarPlay, Android</p>
-          <p class="log"><b>....</b> 11 Flutter packages, 3 React Native libs</p>
-          <p class="log"><b>2006</b> started building software</p>
-          <p class="hint muted js-only">Type <kbd>help</kbd> and press Enter, or press <kbd>/</kbd> anywhere.</p>
+          <p class="log"><b>....</b> <span data-i18n="log4">11 Flutter packages, 3 React Native libs</span></p>
+          <p class="log"><b>2006</b> <span data-i18n="log5">started building software</span></p>
+          <p class="hint muted js-only" data-i18n-html="hint">Type <kbd>help</kbd> and press Enter, or press <kbd>/</kbd> anywhere.</p>
         </div>
         <form class="term-in js-only" id="term-form" autocomplete="off">
           <label for="term-input"><span class="acc">$</span></label>
@@ -79,46 +81,46 @@
 
     <section class="wrap" aria-label="In numbers">
       <div class="stats">
-        <div class="stat"><b data-count="20">20</b><span>years building software</span></div>
-        <div class="stat"><b data-count="11" data-stat="packages">11</b><span>Flutter packages on pub.dev</span></div>
-        <div class="stat"><b data-count="44" data-suffix="k" data-stat="downloads">44k</b><span>package downloads a month</span></div>
-        <div class="stat"><b data-count="964" data-stat="likes">964</b><span>pub.dev likes</span></div>
-        <div class="stat"><b data-count="888" data-stat="stars">888</b><span>GitHub stars</span></div>
+        <div class="stat"><b data-count="20">20</b><span data-i18n="st1">years building software</span></div>
+        <div class="stat"><b data-count="11" data-stat="packages">11</b><span data-i18n="st2">Flutter packages on pub.dev</span></div>
+        <div class="stat"><b data-count="44" data-suffix="k" data-stat="downloads">44k</b><span data-i18n="st3">package downloads a month</span></div>
+        <div class="stat"><b data-count="964" data-stat="likes">964</b><span data-i18n="st4">pub.dev likes</span></div>
+        <div class="stat"><b data-count="888" data-stat="stars">888</b><span data-i18n="st5">GitHub stars</span></div>
       </div>
     </section>
 
     <section class="wrap" id="skills">
       <p class="cmd">$ cat skills.json</p>
-      <h2>What I do</h2>
+      <h2 data-i18n="h2skills">What I do</h2>
       <div class="skills">
         <div class="skill reveal">
           <h3>"mobile"</h3>
-          <p>Flutter and Dart, Swift and SwiftUI, Kotlin, React Native. Phone, tablet, Apple Watch and CarPlay apps, and Flutter plugins with native code.</p>
+          <p data-i18n="skMobile">Flutter and Dart, Swift and SwiftUI, Kotlin, React Native. Phone, tablet, Apple Watch and CarPlay apps, and Flutter plugins with native code.</p>
         </div>
         <div class="skill reveal">
           <h3>"web"</h3>
-          <p>React, TypeScript and JavaScript on the front end; Node.js and Express on the back end; Flutter on the web.</p>
+          <p data-i18n="skWeb">React, TypeScript and JavaScript on the front end; Node.js and Express on the back end; Flutter on the web.</p>
         </div>
         <div class="skill reveal">
           <h3>"desktop"</h3>
-          <p>Flutter desktop apps for Windows, macOS and Linux, with native C++ plugins: push notifications, secure storage, system integration.</p>
+          <p data-i18n="skDesktop">Flutter desktop apps for Windows, macOS and Linux, with native C++ plugins: push notifications, secure storage, system integration.</p>
         </div>
         <div class="skill reveal">
           <h3>"hardware"</h3>
-          <p>C++ firmware for ESP32 and Arduino, Bluetooth LE, ESP-NOW and MQTT, and the phone apps that control the devices.</p>
+          <p data-i18n="skHw">C++ firmware for ESP32 and Arduino, Bluetooth LE, ESP-NOW and MQTT, and the phone apps that control the devices.</p>
         </div>
       </div>
     </section>
 
     <section class="wrap" id="apps">
       <p class="cmd">$ ls ./apps</p>
-      <h2>Apps</h2>
+      <h2 data-i18n="h2apps">Apps</h2>
       <a class="feature reveal" href="https://ambicar.alexmelnyk.io">
         <div class="feature-img"><img src="assets/ambicar-header.jpg" width="1200" height="675" loading="lazy" alt="Audi Q7 drawn in white lines with a red ambient light strip along the doors"></div>
         <div class="feature-body">
           <img class="app-icon" src="assets/ambicar.png" width="64" height="64" loading="lazy" alt="">
           <h3>Ambicar</h3>
-          <p>Door ambient lighting for the Audi Q7 4L: a Bluetooth controller I built to replace the car's dead light module, with an iPhone, Apple Watch, CarPlay and Android app for colours, brightness and how the doors greet you.</p>
+          <p data-i18n="ambicar">Door ambient lighting for the Audi Q7 4L: a Bluetooth controller I built to replace the car's dead light module, with an iPhone, Apple Watch, CarPlay and Android app for colours, brightness and how the doors greet you.</p>
           <span class="go">→ ambicar.alexmelnyk.io</span>
         </div>
       </a>
@@ -128,13 +130,13 @@
       <p class="cmd">$ flutter pub deps --publisher alexmelnyk.io</p>
       <h2>Open source</h2>
       <a class="spot reveal" href="https://pub.dev/packages/crossvault">
-        <span class="acc">[new] crossvault 2.2.0</span>
-        <h3>Flutter secrets behind Face ID, fingerprints and Windows Hello.</h3>
-        <p>Secure storage on iOS, macOS, Android, Windows, Linux and the web, behind one small API, with a one-call import from flutter_secure_storage.</p>
+        <span class="acc" data-i18n="spotTag">[new] crossvault 2.2.0</span>
+        <h3 data-i18n="spotH">Flutter secrets behind Face ID, fingerprints and Windows Hello.</h3>
+        <p data-i18n="spotP">Secure storage on iOS, macOS, Android, Windows, Linux and the web, behind one small API, with a one-call import from flutter_secure_storage.</p>
       </a>
 
       <div class="pkgs reveal" id="pkgs" role="table" aria-label="Flutter packages">
-        <div class="pkg head" role="row"><span role="columnheader">package</span><span role="columnheader">what it does</span><span role="columnheader">downloads / mo</span><span role="columnheader">likes</span></div>
+        <div class="pkg head" role="row"><span role="columnheader" data-i18n="thPkg">package</span><span role="columnheader" data-i18n="thWhat">what it does</span><span role="columnheader" data-i18n="thDl">downloads / mo</span><span role="columnheader" data-i18n="thLikes">likes</span></div>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_switch"><span role="cell">flutter_advanced_switch</span><span role="cell">A switch control with a rich customisation API.</span><span role="cell">20.7k</span><span role="cell">♥ 166</span></a>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_drawer"><span role="cell">flutter_advanced_drawer</span><span role="cell">A drawer you can customise fully: size, colours, corner radius.</span><span role="cell">9.2k</span><span role="cell">♥ 440</span></a>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_segment"><span role="cell">flutter_advanced_segment</span><span role="cell">A segmented control with many customisation properties.</span><span role="cell">6.1k</span><span role="cell">♥ 118</span></a>
@@ -147,53 +149,53 @@
         <a class="pkg" role="row" href="https://pub.dev/packages/advanced_screenshot"><span role="cell">advanced_screenshot</span><span role="cell">Screenshots of a running Flutter app from any terminal or CI script.</span><span role="cell">63</span><span role="cell">new</span></a>
         <a class="pkg" role="row" href="https://pub.dev/packages/flutter_advanced_progress"><span role="cell">flutter_advanced_progress</span><span role="cell">A progress widget you can customise fully.</span><span role="cell">48</span><span role="cell">♥ 38</span></a>
       </div>
-      <p class="note" id="stats-note">Download and like counts from pub.dev, December 2026.</p>
+      <p class="note" id="stats-note" data-i18n="note">Download and like counts from pub.dev, December 2026.</p>
 
       <h3 class="group">React Native</h3>
       <div class="grid">
-        <a class="card reveal" href="https://github.com/alex-melnyk/react-native-multibar"><div class="card-top"><h4>react-native-multibar</h4><span class="badge" data-repo="react-native-multibar">★ 315</span></div><p>A custom tab bar with an advanced button for extra actions.</p></a>
-        <a class="card reveal" href="https://github.com/alex-melnyk/clipped-tabbar"><div class="card-top"><h4>clipped-tabbar</h4><span class="badge" data-repo="clipped-tabbar">★ 90</span></div><p>A custom tab bar for React Native, with an Expo demo.</p></a>
-        <a class="card reveal" href="https://github.com/alex-melnyk/translucent-tabbar"><div class="card-top"><h4>translucent-tabbar</h4><span class="badge" data-repo="translucent-tabbar">★ 18</span></div><p>A custom tab bar for React Native.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/react-native-multibar"><div class="card-top"><h4>react-native-multibar</h4><span class="badge" data-repo="react-native-multibar">★ 315</span></div><p data-i18n="rnMulti">A custom tab bar with an advanced button for extra actions.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/clipped-tabbar"><div class="card-top"><h4>clipped-tabbar</h4><span class="badge" data-repo="clipped-tabbar">★ 90</span></div><p data-i18n="rnClipped">A custom tab bar for React Native, with an Expo demo.</p></a>
+        <a class="card reveal" href="https://github.com/alex-melnyk/translucent-tabbar"><div class="card-top"><h4>translucent-tabbar</h4><span class="badge" data-repo="translucent-tabbar">★ 18</span></div><p data-i18n="rnTrans">A custom tab bar for React Native.</p></a>
       </div>
     </section>
 
     <section class="wrap" id="hardware">
       <p class="cmd">$ ls ./hardware</p>
-      <h2>Hardware</h2>
+      <h2 data-i18n="h2hw">Hardware</h2>
       <div class="grid">
         <a class="card reveal" href="https://github.com/alex-melnyk/victron_home_kit">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M13 12l-3 4h4l-3 4"/></svg>
-          <h4>Victron → Apple HomeKit</h4><p>An Arduino Nano ESP32 reads a Victron MultiPlus-II GX over MQTT and shows it in Apple Home.</p></a>
+          <h4>Victron → Apple HomeKit</h4><p data-i18n="hw1">An Arduino Nano ESP32 reads a Victron MultiPlus-II GX over MQTT and shows it in Apple Home.</p></a>
         <a class="card reveal" href="https://github.com/alex-melnyk/iot_elecrow">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3"/></svg>
-          <h4>Victron Reactor HUD</h4><p>A round ESP32-S3 display showing the Victron system's live telemetry as an animated sci-fi HUD.</p></a>
+          <h4>Victron Reactor HUD</h4><p data-i18n="hw2">A round ESP32-S3 display showing the Victron system's live telemetry as an animated sci-fi HUD.</p></a>
         <a class="card reveal" href="https://github.com/alex-melnyk/svitlobot-victron-node-red">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-          <h4>Svitlobot</h4><p>Watches the mains voltage through the Victron GX and sends power-outage alerts to Telegram (Node-RED).</p></a>
+          <h4>Svitlobot</h4><p data-i18n="hw3">Watches the mains voltage through the Victron GX and sends power-outage alerts to Telegram (Node-RED).</p></a>
         <a class="card reveal" href="https://github.com/alex-melnyk/iot_rc_car_esp32">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M12 7V3M9 4.5a4 4 0 0 1 6 0"/></svg>
-          <h4>ESP-NOW RC car</h4><p>A 4WD radio-controlled car on Arduino Nano ESP32 boards, with a joystick remote over ESP-NOW.</p></a>
+          <h4 data-i18n="hw4t">ESP-NOW RC car</h4><p data-i18n="hw4">A 4WD radio-controlled car on Arduino Nano ESP32 boards, with a joystick remote over ESP-NOW.</p></a>
         <a class="card reveal" href="https://github.com/alex-melnyk/iot_turret_game">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="1"/></svg>
-          <h4>IoT turret game</h4><p>A pan-tilt laser-turret arcade on an Arduino Nano ESP32 with a 2" TFT display.</p></a>
+          <h4 data-i18n="hw5t">IoT turret game</h4><p data-i18n="hw5">A pan-tilt laser-turret arcade on an Arduino Nano ESP32 with a 2" TFT display.</p></a>
       </div>
     </section>
 
     <section class="wrap" id="writing">
       <p class="cmd">$ tail ./writing</p>
-      <h2>Writing</h2>
+      <h2 data-i18n="h2writing">Writing</h2>
       <a class="article reveal" href="https://medium.alexmelnyk.io/crossvault-2-2-0-face-id-fingerprints-and-windows-hello-for-your-flutter-secrets-3230bc102bf7">
-        <span class="muted">2026-12 · medium</span>
+        <span class="muted" data-i18n="artMeta">2026-12 · medium</span>
         <h3>crossvault 2.2.0: Face ID, fingerprints and Windows Hello for your Flutter secrets</h3>
-        <p>Plus a one-call move from flutter_secure_storage, on all six platforms.</p>
-        <span class="go">→ read the article</span>
+        <p data-i18n="artP">Plus a one-call move from flutter_secure_storage, on all six platforms.</p>
+        <span class="go" data-i18n="artGo">→ read the article</span>
       </a>
-      <a class="more-link" href="https://medium.alexmelnyk.io/">→ all articles on Medium</a>
+      <a class="more-link" href="https://medium.alexmelnyk.io/" data-i18n="allArt">→ all articles on Medium</a>
     </section>
 
     <section class="wrap contact" id="contact">
       <p class="cmd">$ contact --open</p>
-      <h2 class="big">Let's build something<span class="acc cursor">_</span></h2>
+      <h2 class="big" data-i18n-html="h2contact">Let's build something<span class="acc cursor">_</span></h2>
       <div class="links">
         <a href="https://github.com/alex-melnyk">github</a>
         <a href="https://pub.dev/publishers/alexmelnyk.io/packages">pub.dev</a>
@@ -203,6 +205,6 @@
     </section>
   </main>
 
-  <footer><div class="wrap">© 2006–2026 Alex Melnyk <span class="muted">· exit 0</span></div></footer>
+  <footer><div class="wrap"><span data-i18n="foot">© 2006–2026 Alex Melnyk</span> <span class="muted">· exit 0</span></div></footer>
 </body>
 </html>
