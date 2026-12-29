@@ -24,7 +24,7 @@ window.I18N_UK = {
   h2apps: 'Застосунки',
   h2hw: 'Пристрої',
   h2writing: 'Статті',
-  h2contact: 'Створімо щось разом<span class="acc cursor">_</span>',
+  h2contact: 'Створімо щось разом<span class="acc cursor"></span>',
   skMobile: 'Flutter і Dart, Swift і SwiftUI, Kotlin, React Native. Застосунки для телефонів, планшетів, Apple Watch і CarPlay, а також плагіни Flutter з нативним кодом.',
   skWeb: 'React, TypeScript і JavaScript на фронтенді; Node.js і Express на бекенді; Flutter у вебі.',
   skDesktop: 'Десктопні застосунки на Flutter для Windows, macOS і Linux з нативними плагінами на C++: push-сповіщення, захищене сховище, інтеграція з системою.',

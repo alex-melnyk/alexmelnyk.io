@@ -15,7 +15,7 @@
       notFound: (c) => `command not found: ${c}. Try help.`,
       opening: 'opening', sudo: 'nice try.', exit: 'exit 0 (the tab stays open)',
     },
-    pkg: Object.fromEntries($$('#pkgs a.pkg').map((a) => [a.href.split('/').pop(), a.children[1].textContent])),
+    pkg: Object.fromEntries($$('#pkgs tbody tr').map((a) => [$('a', a).href.split('/').pop(), a.children[1].textContent])),
   };
   $$('[data-i18n]').forEach((el) => { EN[el.dataset.i18n] = el.textContent; });
   $$('[data-i18n-html]').forEach((el) => { EN[el.dataset.i18nHtml] = el.innerHTML; });
@@ -61,8 +61,8 @@
   const logs = $$('.term-out .log');
   const showLogs = () => logs.forEach((l, i) => setTimeout(() => l.classList.add('in'), reduce ? 0 : 160 * i));
   if (reduce) { showLogs(); } else {
-    const text = type.dataset.text; type.textContent = '';
-    [...text].forEach((ch, i) => setTimeout(() => { type.textContent += ch; if (i === text.length - 1) setTimeout(showLogs, 250); }, 350 + i * 90));
+    const text = type.dataset.text; type.dataset.t = '';
+    [...text].forEach((ch, i) => setTimeout(() => { type.dataset.t += ch; if (i === text.length - 1) setTimeout(showLogs, 250); }, 350 + i * 90));
   }
 
   // Count-up numbers
@@ -120,15 +120,18 @@
     setStat('downloads', Math.round(downloads / 1000), fmt(downloads));
     setStat('likes', pkgs.reduce((a, p) => a + p.likes, 0), String(pkgs.reduce((a, p) => a + p.likes, 0)));
     setStat('stars', d.stars, String(d.stars));
-    const table = $('#pkgs');
-    $$('a.pkg', table).forEach((a) => a.remove());
+    const table = $('#pkgs tbody');
+    table.textContent = '';
     for (const p of pkgs) {
-      const a = document.createElement('a');
-      a.className = 'pkg'; a.setAttribute('role', 'row'); a.href = `https://pub.dev/packages/${encodeURIComponent(p.name)}`;
+      const row = document.createElement('tr');
+      row.className = 'pkg'; row.setAttribute('role', 'row');
       for (const t of [p.name, (lang === 'uk' && UK.pkg[p.name]) || p.desc, fmt(p.downloads), p.likes ? '♥ ' + p.likes : L.isNew]) {
-        const s = document.createElement('span'); s.setAttribute('role', 'cell'); s.textContent = t; a.appendChild(s);
+        const cell = document.createElement('td'); cell.setAttribute('role', 'cell'); cell.textContent = t; row.appendChild(cell);
       }
-      table.appendChild(a);
+      const a = document.createElement('a');
+      a.className = 'cover'; a.href = `https://pub.dev/packages/${encodeURIComponent(p.name)}`; a.textContent = p.name;
+      row.firstChild.replaceChildren(a);
+      table.appendChild(row);
     }
     $$('[data-repo]').forEach((b) => { const n = d.repoStars[b.dataset.repo]; if (n != null) b.textContent = '★ ' + n; });
     $('#stats-note').textContent = L.noteLive + new Date(d.at).toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '.';
